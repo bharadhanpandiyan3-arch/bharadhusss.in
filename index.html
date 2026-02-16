@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharadHuss - Connect. Work. Grow.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A2A;
+            --secondary: #004E89;
+            --secondary-light: #1A7FB0;
+            --accent: #FFD23F;
+            --dark: #1A1A2E;
+            --light: #F8F9FA;
+            --success: #06D6A0;
+            --text: #2E2E3A;
+            --text-light: #6B6B7B;
+            --danger: #ff4757;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.06);
+            animation: slideDown 0.6s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--secondary);
+            transition: all 0.3s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 78, 137, 0.3);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 5% 100px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.12) 0%, transparent 70%);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 78, 137, 0.1) 0%, transparent 70%);
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.15);
+        }
+
+        .stat-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--light) 0%, #ffffff 100%);
+            border-radius: 25px;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.25);
+        }
+
+        .feature-card h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Live Jobs Dashboard */
+        .jobs-section {
+            padding: 100px 5%;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .jobs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--danger);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            50% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+        }
+
+        .jobs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .jobs-title h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .jobs-title p {
+            color: var(--text-light);
+            font-size: 1.15rem;
+        }
+
+        .stats-banner {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            box-shadow: 0 15px 50px rgba(0, 78, 137, 0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            opacity: 0.95;
+            font-size: 1.05rem;
+        }
+
+        /* Filters */
+        .filters-bar {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .filter-select,
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .filter-select:focus,
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        /* Job Cards */
+        .jobs-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .job-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-card:hover::before {
+            opacity: 1;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 2rem;
+            gap: 1.5rem;
+        }
+
+        .job-info h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .job-company {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            background: var(--light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+        }
+
+        .meta-item strong {
+            color: var(--text);
+        }
+
+        .job-badges {
+            display: flex;
+            gap: 1rem;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .job-badge {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-urgent {
+            background: linear-gradient(135deg, #ff4757, #ff6348);
+            color: white;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 20px rgba(255, 71, 87, 0.4);
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, var(--success), #05c294);
+            color: white;
+            box-shadow: 0 5px 20px rgba(6, 214, 160, 0.3);
+        }
+
+        .job-description {
+            color: var(--text);
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .job-details {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1.05rem;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+            box-shadow: 0 5px 20px rgba(0, 78, 137, 0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 78, 137, 0.4);
+        }
+
+        /* No Jobs State */
+        .no-jobs {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: white;
+            border-radius: 25px;
+            border: 2px dashed #e0e0e0;
+        }
+
+        .no-jobs-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+
+        .no-jobs h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .no-jobs p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--primary);
+            font-size: 1.15rem;
+            padding: 1.2rem 3.5rem;
+        }
+
+        .cta .btn-primary:hover {
+            background: var(--light);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 5%;
+            background: linear-gradient(180deg, var(--secondary) 0%, var(--secondary-light) 100%);
+            color: white;
+        }
+
+        .steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .step-number {
+            width: 90px;
+            height: 90px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Sora', sans-serif;
+            margin: 0 auto 2rem;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .step h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            opacity: 0.95;
+            line-height: 1.9;
+            font-size: 1.05rem;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 100px 5%;
+            background: white;
+        }
+
+        .categories-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, var(--light) 0%, #e8f0f7 100%);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .category-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-card h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.7rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3.5rem;
+            border-radius: 30px;
+            max-width: 650px;
+            width: 100%;
+            position: relative;
+            animation: modalSlide 0.4s ease;
+            margin: auto;
+            box-shadow: 0 25px 100px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px) scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: var(--light);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-content h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.2rem;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 1.05rem;
+        }
+
+        /* Contact Modal */
+        .contact-info {
+            background: linear-gradient(135deg, var(--light) 0%, #e8f0f7 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-detail:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-detail-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-detail-text {
+            flex: 1;
+        }
+
+        .contact-detail-text strong {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-detail-text a,
+        .contact-detail-text span {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .contact-detail-text a {
+            color: var(--primary);
+        }
+
+        .contact-detail-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand h3 span {
+            color: var(--primary);
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h4 {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0.8;
+            font-size: 1.05rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .jobs-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filters-bar {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 2.5rem 2rem;
+            }
+
+            .cta h2 {
+                font-size: 2.2rem;
+            }
+
+            .jobs-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--success), #05c294);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(6, 214, 160, 0.4);
+            z-index: 3000;
+            animation: slideInRight 0.5s ease;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .success-message-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .success-icon {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="window.location.reload()">Bharad<span>Huss</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#jobs">Browse Jobs</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a class="btn-primary" href="#" onclick="openModal('post')">Post a Job</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-message-content">
+            <div class="success-icon">✅</div>
+            <div>
+                <strong>Success!</strong><br>
+                <span id="successText">Job posted successfully!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Find Local Work <span>Instantly</span></h1>
+                <p>Direct connection between businesses and job seekers. Post jobs and get immediate responses, or browse thousands of opportunities in your area. Real people, real jobs, real time.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary" onclick="openModal('post')">Post a Job</a>
+                    <a href="#jobs" class="btn-secondary">Browse Jobs</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">Active Workers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1.2K+</div>
+                        <div class="stat-label">Businesses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15K+</div>
+                        <div class="stat-label">Jobs Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.8★</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Why Choose BharadHuss?</h2>
+            <p>Everything you need to connect, work, and grow your business or career</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Verified Profiles</h3>
+                <p>Every worker and business undergoes thorough verification to ensure trust, safety, and quality for all users on our platform.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Matching</h3>
+                <p>Our smart algorithm connects you with the right talent in minutes. Post a job and start receiving applications immediately.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Secure Payments</h3>
+                <p>Integrated payment system ensures safe, transparent transactions with multiple payment options and buyer protection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile First</h3>
+                <p>Access everything on-the-go with our responsive platform. Post jobs, apply, and communicate from anywhere.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Rating System</h3>
+                <p>Transparent reviews and ratings help you make informed decisions and build your professional reputation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>24/7 Support</h3>
+                <p>Our dedicated support team is always available to help resolve any issues quickly and efficiently.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Jobs Section -->
+    <section class="jobs-section" id="jobs">
+        <div class="jobs-container">
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                LIVE JOBS
+            </div>
+
+            <div class="jobs-header">
+                <div class="jobs-title">
+                    <h2>Available Jobs Right Now</h2>
+                    <p>Real-time job listings • Direct contact with employers</p>
+                </div>
+            </div>
+
+            <div class="stats-banner">
+                <div class="stat-item">
+                    <h4 id="totalJobs">0</h4>
+                    <p>Active Jobs</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="urgentJobs">0</h4>
+                    <p>Urgent Hiring</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="newJobs">0</h4>
+                    <p>Posted Today</p>
+                </div>
+                <div class="stat-item">
+                    <h4>Live</h4>
+                    <p>Real-Time Updates</p>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select class="filter-select" id="categoryFilter" onchange="filterJobs()">
+                        <option value="all">All Categories</option>
+                        <option value="Drivers">🚗 Drivers</option>
+                        <option value="Catering">🍽️ Catering</option>
+                        <option value="Home Services">🏠 Home Services</option>
+                        <option value="Logistics">📦 Logistics</option>
+                        <option value="Creative">🎨 Creative</option>
+                        <option value="Events">🎉 Events</option>
+                        <option value="Admin Support">💼 Admin Support</option>
+                        <option value="Technical">🔧 Technical</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" class="search-input" id="searchBox" placeholder="Search by title, location, or description..." oninput="filterJobs()">
+                </div>
+            </div>
+
+            <div class="jobs-grid" id="jobsGrid">
+                <div class="no-jobs">
+                    <div class="no-jobs-icon">📋</div>
+                    <h3>No jobs posted yet</h3>
+                    <p>Be the first to post a job and connect with talented workers in your area!</p>
+                    <br>
+                    <button class="btn-primary" onclick="openModal('post')">Post First Job</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Getting started is simple and takes less than 5 minutes</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Sign up as a business or worker with your basic details and complete quick profile verification for trust and safety.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Post or Browse</h3>
+                <p>Businesses post jobs with requirements and contact details. Workers browse real-time opportunities in their area.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Connect Directly</h3>
+                <p>Workers see employer contact details instantly. Call, email, or message directly to discuss job details and expectations.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Complete & Earn</h3>
+                <p>Complete the task, verify the work, and process payment securely. Leave reviews to build your reputation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <h2>Popular Job Categories</h2>
+            <p>Find opportunities across various local service sectors</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card" onclick="filterByCategory('Drivers')">
+                <div class="category-icon">🚗</div>
+                <h4>Drivers</h4>
+                <p>Delivery, personal, commercial</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Catering')">
+                <div class="category-icon">🍽️</div>
+                <h4>Catering</h4>
+                <p>Events, parties, corporate</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Home Services')">
+                <div class="category-icon">🏠</div>
+                <h4>Home Services</h4>
+                <p>Cleaning, repairs, maintenance</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Logistics')">
+                <div class="category-icon">📦</div>
+                <h4>Logistics</h4>
+                <p>Moving, packaging, delivery</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Creative')">
+                <div class="category-icon">🎨</div>
+                <h4>Creative</h4>
+                <p>Photography, design, content</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Events')">
+                <div class="category-icon">🎉</div>
+                <h4>Events</h4>
+                <p>Planning, setup, coordination</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Admin Support')">
+                <div class="category-icon">💼</div>
+                <h4>Admin Support</h4>
+                <p>Data entry, scheduling, calls</p>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Technical')">
+                <div class="category-icon">🔧</div>
+                <h4>Technical</h4>
+                <p>IT support, installation, repair</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Get Started?</h2>
+            <p>Join thousands of businesses and workers connecting every day. Start posting jobs or finding work in minutes.</p>
+            <a href="#" class="btn-primary" onclick="openModal('post')">Start Hiring Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Bharad<span>Huss</span></h3>
+                <p>Connecting local businesses with talented job seekers for immediate opportunities. Building stronger communities through meaningful work and direct connections.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Instagram">📸</a>
+                    <a href="#" title="LinkedIn">💼</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>For Businesses</h4>
+                <ul>
+                    <li><a href="#" onclick="openModal('post')">Post a Job</a></li>
+                    <li><a href="#jobs">Browse Workers</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>For Workers</h4>
+                <ul>
+                    <li><a href="#jobs">Find Jobs</a></li>
+                    <li><a href="#">How to Apply</a></li>
+                    <li><a href="#">Safety Tips</a></li>
+                    <li><a href="#">Worker Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BharadHuss.in - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Post Job Modal -->
+    <div class="modal" id="postModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('post')">×</button>
+            <h3>📝 Post a New Job</h3>
+            <p class="modal-subtitle">Fill in the details below to post your job listing</p>
+            <form onsubmit="handleJobPost(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Business/Company Name *</label>
+                        <input type="text" id="businessName" required placeholder="Your business name">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Person *</label>
+                        <input type="text" id="contactName" required placeholder="Your name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="contactPhone" required placeholder="+91 XXXXX XXXXX" pattern="[+]?[0-9\s-]+">
+                    </div>
+                    <div class="form-group">
+                        <label>Email (Optional)</label>
+                        <input type="email" id="contactEmail" placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Category *</label>
+                        <select id="jobCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Drivers">🚗 Drivers</option>
+                            <option value="Catering">🍽️ Catering</option>
+                            <option value="Home Services">🏠 Home Services</option>
+                            <option value="Logistics">📦 Logistics</option>
+                            <option value="Creative">🎨 Creative</option>
+                            <option value="Events">🎉 Events</option>
+                            <option value="Admin Support">💼 Admin Support</option>
+                            <option value="Technical">🔧 Technical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <input type="text" id="jobLocation" required placeholder="City, Area">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="jobTitle" required placeholder="e.g., Urgent Driver Needed for Delivery">
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description *</label>
+                    <textarea id="jobDescription" required placeholder="Describe the job requirements, responsibilities, working hours, and any specific skills or experience needed..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Expected Salary/Payment</label>
+                    <input type="text" id="jobSalary" placeholder="e.g., ₹500/day or ₹15,000/month">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="urgentJob">
+                    <label for="urgentJob">⚡ Mark as URGENT (will be highlighted at the top)</label>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem; font-size: 1.1rem; padding: 1.2rem;">
+                    📢 Post Job Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('contact')">×</button>
+            <h3>📞 Contact Employer</h3>
+            <p class="modal-subtitle">Get in touch directly with the employer</p>
+            <div id="contactModalContent"></div>
+            <button class="btn-secondary" onclick="closeModal('contact')" style="width: 100%; margin-top: 1.5rem; padding: 1.2rem; font-size: 1.05rem;">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Store jobs in browser's localStorage
+        let jobs = JSON.parse(localStorage.getItem('bharadhussJobs')) || [];
+
+        // Initialize on page load
+        window.onload = function() {
+            displayJobs();
+            updateStats();
+        };
+
+        // Handle Job Posting
+        function handleJobPost(event) {
+            event.preventDefault();
+
+            const job = {
+                id: Date.now(),
+                businessName: document.getElementById('businessName').value,
+                contactName: document.getElementById('contactName').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                contactEmail: document.getElementById('contactEmail').value,
+                category: document.getElementById('jobCategory').value,
+                title: document.getElementById('jobTitle').value,
+                description: document.getElementById('jobDescription').value,
+                location: document.getElementById('jobLocation').value,
+                salary: document.getElementById('jobSalary').value,
+                isUrgent: document.getElementById('urgentJob').checked,
+                postedDate: new Date().toISOString(),
+                postedTimeAgo: 'Just now'
+            };
+
+            jobs.unshift(job);
+            localStorage.setItem('bharadhussJobs', JSON.stringify(jobs));
+
+            showSuccessMessage('Job posted successfully! Workers can now see and contact you.');
+            closeModal('post');
+            event.target.reset();
+            displayJobs();
+            updateStats();
+
+            // Scroll to jobs section
+            setTimeout(() => {
+                document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Display Jobs
+        function displayJobs() {
+            const jobsGrid = document.getElementById('jobsGrid');
+            
+            if (jobs.length === 0) {
+                jobsGrid.innerHTML = `
+                    <div class="no-jobs">
+                        <div class="no-jobs-icon">📋</div>
+                        <h3>No jobs posted yet</h3>
+                        <p>Be the first to post a job and connect with talented workers in your area!</p>
+                        <br>
+                        <button class="btn-primary" onclick="openModal('post')">Post First Job</button>
+                    </div>
+                `;
+                return;
+            }
+
+            jobsGrid.innerHTML = jobs.map(job => {
+                const categoryIcon = job.category.split(' ')[0];
+                const timeAgo = getTimeAgo(job.postedDate);
+                
+                return `
+                    <div class="job-card" data-category="${job.category}">
+                        <div class="job-header">
+                            <div class="job-info">
+                                <h3>${job.title}</h3>
+                                <div class="job-company">
+                                    <span>🏢</span> <strong>${job.businessName}</strong>
+                                </div>
+                                <div class="job-meta">
+                                    <div class="meta-item">
+                                        <span>📍</span> ${job.location}
+                                    </div>
+                                    <div class="meta-item">
+                                        <span>${categoryIcon}</span> ${job.category.replace(/[^\w\s]/g, '')}
+                                    </div>
+                                    ${job.salary ? `<div class="meta-item"><span>💰</span> <strong>${job.salary}</strong></div>` : ''}
+                                </div>
+                            </div>
+                            <div class="job-badges">
+                                ${job.isUrgent ? '<div class="job-badge badge-urgent">🔥 URGENT</div>' : '<div class="job-badge badge-new">✨ NEW</div>'}
+                            </div>
+                        </div>
+                        <div class="job-description">
+                            ${job.description}
+                        </div>
+                        <div class="job-footer">
+                            <div class="job-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Posted</div>
+                                    <div class="detail-value">${timeAgo}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Contact Person</div>
+                                    <div class="detail-value">${job.contactName}</div>
+                                </div>
+                            </div>
+                            <button class="contact-btn" onclick='showContact(${JSON.stringify(job).replace(/'/g, "&apos;")})'>
+                                📞 View Contact Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Show Contact Information
+        function showContact(job) {
+            const modalContent = `
+                <div class="contact-info">
+                    <h4>Contact Information</h4>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">🏢</div>
+                        <div class="contact-detail-text">
+                            <strong>Business Name</strong>
+                            <span>${job.businessName}</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">👤</div>
+                        <div class="contact-detail-text">
+                            <strong>Contact Person</strong>
+                            <span>${job.contactName}</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📱</div>
+                        <div class="contact-detail-text">
+                            <strong>Phone Number</strong>
+                            <a href="tel:${job.contactPhone}">${job.contactPhone}</a>
+                        </div>
+                    </div>
+
+                    ${job.contactEmail ? `
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">📧</div>
+                            <div class="contact-detail-text">
+                                <strong>Email Address</strong>
+                                <a href="mailto:${job.contactEmail}">${job.contactEmail}</a>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📍</div>
+                        <div class="contact-detail-text">
+                            <strong>Location</strong>
+                            <span>${job.location}</span>
+                        </div>
+                    </div>
+
+                    ${job.salary ? `
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">💰</div>
+                            <div class="contact-detail-text">
+                                <strong>Payment</strong>
+                                <span>${job.salary}</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+                <p style="color: var(--text-light); font-size: 1rem; text-align: center; margin-top: 1.5rem; line-height: 1.7;">
+                    💡 <strong>Tip:</strong> Click on the phone number to call directly, or save it to contact later. Always discuss all job details before accepting any position.
+                </p>
+            `;
+
+            document.getElementById('contactModalContent').innerHTML = modalContent;
+            openModal('contact');
+        }
+
+        // Filter Jobs
+        function filterJobs() {
+            const category = document.getElementById('categoryFilter').value;
+            const searchText = document.getElementById('searchBox').value.toLowerCase();
+            const jobCards = document.querySelectorAll('.job-card');
+
+            jobCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardText = card.textContent.toLowerCase();
+
+                const categoryMatch = category === 'all' || cardCategory === category;
+                const searchMatch = cardText.includes(searchText);
+
+                if (categoryMatch && searchMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter by Category (from category cards)
+        function filterByCategory(category) {
+            document.getElementById('categoryFilter').value = category;
+            filterJobs();
+            document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update Statistics
+        function updateStats() {
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            
+            const totalJobs = jobs.length;
+            const urgentJobs = jobs.filter(job => job.isUrgent).length;
+            const newJobs = jobs.filter(job => new Date(job.postedDate) >= todayStart).length;
+
+            document.getElementById('totalJobs').textContent = totalJobs;
+            document.getElementById('urgentJobs').textContent = urgentJobs;
+            document.getElementById('newJobs').textContent = newJobs;
+        }
+
+        // Calculate time ago
+        function getTimeAgo(dateString) {
+            const now = new Date();
+            const posted = new Date(dateString);
+            const diffMs = now - posted;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} min${diffMins > 1 ? 's' : ''} ago`;
+            if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            return posted.toLocaleDateString();
+        }
+
+        // Show Success Message
+        function showSuccessMessage(message) {
+            const successMsg = document.getElementById('successMessage');
+            document.getElementById('successText').textContent = message;
+            successMsg.classList.add('show');
+            
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+        }
+
+        // Modal Functions
+        function openModal(type) {
+            event.preventDefault();
+            const modalId = type === 'post' ? 'postModal' : 'contactModal';
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            const modalId = type === 'post' ? 'postModal' : 'contactModal';
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !this.hasAttribute('onclick')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .step, .category-card, .job-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Auto-refresh time ago every minute
+        setInterval(() => {
+            if (jobs.length > 0) {
+                displayJobs();
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
